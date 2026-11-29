@@ -64,7 +64,7 @@
   .store:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.5); }
   .store:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .store svg { width: clamp(22px, 6vw, 30px); height: clamp(22px, 6vw, 30px); flex: none; }
-  .store span { display: grid; text-align: left; line-height: 1.15; }
+  .store span { display: grid; text-align: left; line-height: 1.15; direction: ltr; }
   .store small { font-size: clamp(9px, 2.4vw, 11px); letter-spacing: .02em; opacity: .85; white-space: nowrap; }
   .store b { font-size: clamp(15px, 4.4vw, 20px); font-weight: 600; white-space: nowrap; }
   .store-col { display: grid; gap: 6px; justify-items: stretch; }
@@ -129,6 +129,14 @@
   /* Korean wraps on spaces; Japanese has none, so it must keep normal breaking. */
   :lang(ko) body, html:lang(ko) body { word-break: keep-all; }
   .langs { position: absolute; top: 12px; right: 16px; display: flex; gap: 6px; z-index: 2; }
+  /* WP490: Arabic — right to left, Noto Naskh Arabic (OFL, only the page's letters: media/fonts/naskh-ar.woff2) */
+  @font-face { font-family: "NaskhAr"; src: url("media/fonts/naskh-ar.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+060C; }
+  html:lang(ar) body { font-family: "NaskhAr", -apple-system, BlinkMacSystemFont, "Geeza Pro", "Noto Naskh Arabic", sans-serif; line-height: 1.7; }
+  html:lang(ar) body * { letter-spacing: normal; }
+  html[dir="rtl"] .langs { right: auto; left: 16px; flex-direction: row-reverse; }
+  html[dir="rtl"] .shot-nav.prev { left: auto; right: -6px; }
+  html[dir="rtl"] .shot-nav.next { right: auto; left: -6px; }
+  html[dir="rtl"] .shot-nav { transform: translateY(-50%) scaleX(-1); }
   .langs button {
     font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 999px; cursor: pointer;
     color: var(--ink-soft); background: rgba(26,16,11,.6); border: 1px solid rgba(246,196,83,.35);
@@ -145,6 +153,7 @@
   <button type="button" data-lang="en">English</button>
   <button type="button" data-lang="ja">日本語</button>
   <button type="button" data-lang="zh">繁體中文</button>
+  <button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button>
 </nav>
 <main>
   <section class="hero">
@@ -229,17 +238,21 @@
       appStore: "在 App Store 下載", googlePlay: "在 Google Play 下載", videoSoon: "遊戲影片準備中",
       aboutTitle: "遊戲介紹",
       f1t: "快倒閉鐵匠鋪的重建計畫", f1: "重新振興鐵匠鋪，挑戰成為傳奇鐵匠", f2t: "傳說之劍 +10 強化！！", f2: "成功就閃閃發光！失敗也有辦法守住", f3t: "從小朋友到公主，各種委託找上門！", f3: "趕在期限內完成，讓客人超開心！", f4t: "打造的裝備可以賣掉，也能給冒險者裝上", f4: "賣掉存金幣，或裝上去闖更深的地城！", f5t: "派裝備好的冒險者進地城，找更好的素材", f5: "前往地城、戰鬥、挖素材的樣子都能即時看到！", f6t: "培養裝備與冒險者，和其他玩家自動戰鬥對決！", f6: "強化裝備加上稀有特效，逆轉戰局", f7t: "鐵匠鋪變大，我家也升級！", f7: "從破破爛爛的廢屋變成溫馨的豪宅", f8t: "依排名從男爵晉升到大公！", f8: "獲得爵位就有販售與強化特權",
-      shotsTitle: "遊戲截圖", shotsSoon: "截圖準備中", privacy: "隱私權政策", terms: "服務條款", support: "客服支援", deleteAccount: "刪除帳號" }
+      shotsTitle: "遊戲截圖", shotsSoon: "截圖準備中", privacy: "隱私權政策", terms: "服務條款", support: "客服支援", deleteAccount: "刪除帳號" },
+    ar: { title: "ورشة الحدّاد: عصر المغامرة — Blacksmith Idle", logoAlt: "ورشة الحدّاد: عصر المغامرة", tagline: "لنُنقذ حدادة على وشك الإفلاس!", sub: "لنصنع العتاد ونبيعه، ونرسل المغامرين، ونعيد الحدادة القديمة إلى مجدها", soonNote: "قريبًا!", soon: "قريبًا! انتظرونا قليلًا", appStore: "حمّل اللعبة من App Store", googlePlay: "احصل عليها من Google Play", videoSoon: "فيديو اللعب قريبًا", aboutTitle: "ماذا ينتظرك؟", f1t: "مشروع إنقاذ حدادة متعثّرة", f1: "أعِد بناء الحدادة وانطلق نحو لقب الحدّاد الأسطوري", f2t: "سيف أسطوري بتطوير \u2066+10\u2069!!", f2: "النجاح يلمع! وحتى الفشل له حلّ للحماية", f3t: "من الأطفال إلى الأميرة، طلبات من كل نوع!", f3: "سلّم الطلب في وقته واربح ذهبًا إضافيًا وهدية!", f4t: "بِع ما تصنعه أو جهّز به المغامرين", f4: "بِع لتجمع الذهب، أو جهّزهم لزنزانات أعمق!", f5t: "أرسل المغامرين المجهّزين إلى الزنزانات لجلب مواد أفضل", f5: "تابع رحلتهم وقتالهم وتعدينهم مباشرةً!", f6t: "طوّر العتاد والمغامرين وبارز لاعبين آخرين بقتال تلقائي!", f6: "العتاد المطوَّر والتأثيرات النادرة تقلب المعركة", f7t: "كلما كبرت الحدادة، صار بيتك أجمل!", f7: "من كوخ متهالك إلى بيت فاخر ودافئ", f8t: "من بارون إلى أرشيدوق حسب ترتيبك!", f8: "الألقاب تمنح مزايا في البيع والتطوير", shotsTitle: "لقطات الشاشة", shotsSoon: "لقطات الشاشة قريبًا", privacy: "سياسة الخصوصية", terms: "شروط الخدمة", support: "الدعم", deleteAccount: "حذف الحساب" }
   };
   const pick = () => {
     let saved = null;
     try { saved = localStorage.getItem("blacksmith.site.lang"); } catch (e) {}
+    let asked = null;
+    try { asked = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (asked && T[asked]) return asked; // (WP490: ?lang=ar …)
     if (saved && T[saved]) return saved;
     const nav = (navigator.language || "en").toLowerCase();
-    return nav.startsWith("ko") ? "ko" : nav.startsWith("ja") ? "ja" : nav.startsWith("zh") ? "zh" : "en";
+    return nav.startsWith("ko") ? "ko" : nav.startsWith("ja") ? "ja" : nav.startsWith("zh") ? "zh" : nav.startsWith("ar") ? "ar" : "en";
   };
   // Screenshots per language (media/shots/<lang>/01.jpg …). 0 = the "coming soon" line.
-  const SHOT_COUNT = { ko: 8, en: 8, ja: 8, zh: 8 };
+  const SHOT_COUNT = { ko: 8, en: 8, ja: 8, zh: 8, ar: 8 };
   // YouTube ids per language, if the video goes there ("" = the site's own mp4: media/video/<lang>.mp4 + .jpg).
   const YT = { ko: "ELhP1PyZnDM", en: "b0DW8QoD9Jc", ja: "v5pdhGGYp0Y", zh: "nQrO37SMbE0" }; // (zh: WP294 대만판 — YouTube)
   let currentLang = "ko";
@@ -247,6 +260,7 @@
     currentLang = lang;
     const t = T[lang];
     document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; // (WP490)
     document.title = t.title;
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n]; });
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t[el.dataset.i18nAria]); });
@@ -258,6 +272,10 @@
       vbox.className = "video";
       vbox.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&playsinline=1&rel=0&modestbranding=1" title="Blacksmith Idle" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     } else {
+      if (!document.getElementById("video")) { // (WP490: from a YouTube one — the site's own player back)
+        vbox.className = "video clip";
+        vbox.innerHTML = '<video id="video" playsinline muted loop controls preload="metadata"></video>';
+      }
       const v = document.getElementById("video");
       const src = "media/video/" + lang + ".mp4";
       if (v && !v.src.endsWith(src)) { v.poster = "media/video/" + lang + ".jpg"; v.src = src; v.load(); }
@@ -276,13 +294,16 @@
       box.replaceChildren(p);
     }
     box.scrollLeft = 0; updateShotNav();
+    // (WP490: no Arabic policy pages yet — the English part of each)
+    document.querySelectorAll("footer nav a").forEach((a) => { a.href = a.getAttribute("href").split("#")[0] + (lang === "ar" ? "#en" : ""); });
     document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   };
   const shotBox = document.getElementById("shots");
   function updateShotNav() {
     const max = shotBox.scrollWidth - shotBox.clientWidth - 2;
-    document.querySelector(".shot-nav.prev").disabled = shotBox.scrollLeft <= 2;
-    document.querySelector(".shot-nav.next").disabled = shotBox.scrollLeft >= max;
+    const at = Math.abs(shotBox.scrollLeft); // (WP490: right to left — 0 at the start, negative onward)
+    document.querySelector(".shot-nav.prev").disabled = at <= 2;
+    document.querySelector(".shot-nav.next").disabled = at >= max;
   }
   shotBox.addEventListener("scroll", updateShotNav, { passive: true });
   window.addEventListener("resize", updateShotNav);
@@ -298,7 +319,8 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
   }));
   document.querySelectorAll(".shot-nav").forEach((b) => b.addEventListener("click", () => {
-    shotBox.scrollBy({ left: Number(b.dataset.dir) * shotBox.clientWidth * 0.8 });
+    const rtl = document.documentElement.dir === "rtl";
+    shotBox.scrollBy({ left: Number(b.dataset.dir) * (rtl ? -1 : 1) * shotBox.clientWidth * 0.8 });
     setTimeout(updateShotNav, 600);
   }));
   document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => {
